@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autenticação de Usuários</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Sistema</p>
+          <h1>Autenticação de Usuários</h1>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary hidden">Sair</button>
+      </header>
+
+      <main class="container">
+        <section id="authSection" class="card auth-card">
+          <div class="tabs" role="tablist" aria-label="Formulários de autenticação">
+            <button class="tab active" data-tab="login" type="button">Login</button>
+            <button class="tab" data-tab="register" type="button">Cadastro</button>
+          </div>
+
+          <form id="loginForm" class="form-panel active">
+            <h2>Entrar</h2>
+            <label>
+              E-mail
+              <input type="email" id="loginEmail" name="email" placeholder="seu@email.com" required />
+            </label>
+            <label>
+              Senha
+              <input type="password" id="loginSenha" name="senha" placeholder="Sua senha" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Acessar conta</button>
+          </form>
+
+          <form id="registerForm" class="form-panel">
+            <h2>Criar conta</h2>
+            <label>
+              Nome
+              <input type="text" id="registerNome" name="nome" placeholder="Seu nome" required />
+            </label>
+            <label>
+              E-mail
+              <input type="email" id="registerEmail" name="email" placeholder="seu@email.com" required />
+            </label>
+            <label>
+              Senha
+              <input type="password" id="registerSenha" name="senha" placeholder="Mínimo 6 caracteres" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Cadastrar</button>
+          </form>
+        </section>
+
+        <section id="dashboardSection" class="hidden dashboard">
+          <div class="card user-card">
+            <div class="user-header">
+              <div>
+                <p class="eyebrow">Perfil</p>
+                <h2 id="welcomeName">Carregando...</h2>
+              </div>
+              <span id="statusBadge" class="status-badge">Ativo</span>
+            </div>
+            <div class="user-meta">
+              <p><strong>E-mail:</strong> <span id="userEmail">-</span></p>
+              <p><strong>ID:</strong> <span id="userId">-</span></p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Editar perfil</h3>
+            <form id="profileForm">
+              <div class="grid two-columns">
+                <label>
+                  Nome
+                  <input type="text" id="profileNome" name="nome" required />
+                </label>
+                <label>
+                  E-mail
+                  <input type="email" id="profileEmail" name="email" required />
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="profileAtivo" />
+                Usuário ativo
+              </label>
+              <label>
+                Nova senha (opcional)
+                <input type="password" id="profileSenha" name="senha" placeholder="Digite uma nova senha" />
+              </label>
+              <button type="submit" class="btn btn-primary">Salvar alterações</button>
+            </form>
+          </div>
+
+          <div class="card danger-card">
+            <h3>Gerenciar conta</h3>
+            <button id="deleteUserBtn" class="btn btn-danger">Excluir conta</button>
+          </div>
+
+          <div class="card">
+            <h3>Usuários cadastrados</h3>
+            <ul id="userList" class="user-list"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

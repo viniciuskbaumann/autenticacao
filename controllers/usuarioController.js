@@ -43,6 +43,21 @@ class UsuarioController {
         }
     }
 
+    static async me(req, res) {
+        try {
+            const id = Number(req.usuario.id);
+            const usuario = await Usuario.buscarPorId(id);
+
+            if (!usuario) {
+                return res.status(404).json({ erro: "Usuário não encontrado." });
+            }
+
+            return res.status(200).json(usuario);
+        } catch (error) {
+            return res.status(500).json({ erro: "Erro ao buscar usuário." });
+        }
+    }
+
     static async listar(req, res) {
         try {
             const usuarios = await Usuario.listar();
@@ -91,8 +106,7 @@ class UsuarioController {
             }
 
             if (email !== undefined) {
-                if (email.length > 150 ||
-                    !UsuarioService.validarEmail(email)) {
+                if (email.length > 150 || !UsuarioService.validarEmail(email)) {
                     return res.status(400).json({
                         erro: "Email inválido."
                     });
@@ -105,8 +119,7 @@ class UsuarioController {
                 });
             }
 
-            if (senha !== undefined &&
-                (senha.length < 6 || senha.length > 72)) {
+            if (senha !== undefined && (senha.length < 6 || senha.length > 72)) {
                 return res.status(400).json({
                     erro: "A senha deve possuir entre 6 e 72 caracteres."
                 });
